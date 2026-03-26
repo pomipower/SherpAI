@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer components {
+  /* ─── Orb Glow Variants by Sentiment ─── */
+  .orb-neutral {
+    box-shadow:
+      0 0 0 0 rgba(99, 102, 241, 0),
+      0 0 30px 8px rgba(99, 102, 241, 0.35),
+      0 0 80px 30px rgba(139, 92, 246, 0.15);
+  }
+
+  .orb-happy {
+    box-shadow:
+      0 0 0 0 rgba(16, 185, 129, 0),
+      0 0 30px 8px rgba(16, 185, 129, 0.45),
+      0 0 80px 30px rgba(52, 211, 153, 0.2);
+  }
+
+  .orb-tired {
+    box-shadow:
+      0 0 0 0 rgba(56, 189, 248, 0),
+      0 0 30px 8px rgba(56, 189, 248, 0.45),
+      0 0 80px 30px rgba(14, 165, 233, 0.2);
+  }
+
+  .orb-frustrated {
+    box-shadow:
+      0 0 0 0 rgba(251, 146, 60, 0),
+      0 0 30px 8px rgba(251, 146, 60, 0.45),
+      0 0 80px 30px rgba(249, 115, 22, 0.2);
+  }
+
+  /* ─── Listening Pulse Ring ─── */
+  .listen-ring {
+    animation: listenPulse 1.4s ease-out infinite;
+  }
+
+  .listen-ring-2 {
+    animation: listenPulse 1.4s ease-out 0.5s infinite;
+  }
+
+  /* ─── Message Bubble ─── */
+  .message-bubble {
+    @apply rounded-2xl px-5 py-4 text-sm leading-relaxed shadow-sm;
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .message-user {
+    @apply bg-indigo-600 text-white ml-auto;
+    border-bottom-right-radius: 4px;
+  }
+
+  .message-ai {
+    @apply bg-white text-slate-700 border border-slate-100;
+    border-bottom-left-radius: 4px;
+  }
+
+  /* ─── Glass Card ─── */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .dark .glass-card {
+    background: rgba(15, 23, 42, 0.8);
+    border-color: rgba(51, 65, 85, 0.6);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  /* ─── Status Pill ─── */
+  .status-pill {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  /* ─── Volume Slider ─── */
+  .volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 20px;        /* tall hit-target */
+    background: transparent;
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* Thumb — WebKit/Blink (Chrome, Edge, Safari) */
+  .volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #6366f1;   /* indigo-500 */
+    border: 2px solid #fff;
+    box-shadow: 0 1px 6px rgba(99, 102, 241, 0.5);
+    cursor: pointer;
+    margin-top: -7px;      /* centers thumb on track */
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.25);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+  }
+
+  /* Track — WebKit */
+  .volume-slider::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 2px;
+    background: transparent;   /* track drawn by our div overlay */
+    border-radius: 9999px;
+  }
+
+  /* Thumb — Firefox */
+  .volume-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #6366f1;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 6px rgba(99, 102, 241, 0.5);
+    cursor: pointer;
+  }
+
+  .volume-slider::-moz-range-thumb:hover {
+    transform: scale(1.25);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+  }
+
+  /* Track — Firefox */
+  .volume-slider::-moz-range-track {
+    width: 100%;
+    height: 2px;
+    background: transparent;
+    border-radius: 9999px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ─── Keyframes ─── */
+@keyframes listenPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.25);
+  border-radius: 9999px;
+}
